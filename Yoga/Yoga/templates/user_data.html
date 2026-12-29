@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Data</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user_data.css') }}">
+    <style>
+        body {
+            background: #f4f4f4;
+            color: #333;
+            font-family: 'Poppins', sans-serif;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            background: #fff;
+            padding: 30px;
+        }
+        .table {
+            background: #fff;
+            border-radius: 10px;
+        }
+        .table th, .table td {
+            vertical-align: middle;
+            color: #333;
+        }
+        .btn-custom {
+            background-color: #007bff;
+            color: white;
+            transition: 0.3s;
+            border-radius: 30px;
+            padding: 12px 25px;
+            font-size: 16px;
+        }
+        .btn-custom:hover {
+            background-color: #0056b3;
+        }
+        .list-group-item {
+            background: #f8f9fa;
+            border: none;
+            color: #333;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+        .list-group-item span {
+            background: #28a745;
+            border-radius: 15px;
+            padding: 6px 12px;
+            font-size: 14px;
+            color: white;
+        }
+        h2 {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card p-4 text-center">
+                    <h2 class="mb-4">User Data</h2>
+                    {% if user %}
+                        <table class="table table-hover table-borderless text-center">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th scope="col">Username</th>
+                                    <th scope="col">History</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">{{ user.username }}</td>
+                                    <td>
+                                        <ul class="list-group">
+                                            {% for entry in user.History %}
+                                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                    {{ entry.name }} 
+                                                    <span class="badge">{{ entry.status }}</span>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="text-center text-muted">No user data found.</p>
+                    {% endif %}
+                    <div class="text-center mt-4">
+                        <a href="{{ url_for('home') }}" class="btn btn-custom">Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
